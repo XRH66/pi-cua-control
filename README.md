@@ -1,3 +1,14 @@
+> **本仓库已停止更新，11 个扩展合并到了 [oxherd-extensions](https://github.com/XRH66/oxherd-extensions)。** 换过去要先卸掉这个，否则会加载两遍：
+>
+> ```bash
+> pi remove git:github.com/XRH66/pi-cua-control
+> pi install git:github.com/XRH66/oxherd-extensions
+> ```
+>
+> 只想用其中几个，见[新仓库的说明](https://github.com/XRH66/oxherd-extensions#只用其中几个)。
+>
+> This repository is archived. Development continues in [oxherd-extensions](https://github.com/XRH66/oxherd-extensions).
+
 # pi-cua-control
 
 > 按会话开关电脑操控（dsh-cua）工具。
