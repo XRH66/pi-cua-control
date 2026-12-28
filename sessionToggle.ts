@@ -42,15 +42,15 @@ function readConfig(file: string): Json {
     text = fs.readFileSync(file, "utf8").replace(/^\ufeff/, "");
   } catch (err) {
     if ((err as NodeJS.ErrnoException)?.code === "ENOENT") return {};
-    throw new Error(`${path.basename(file)} 读不了，没有改动`);
+    throw new Error(`无法读取 ${path.basename(file)}，未修改`);
   }
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw new Error(`${path.basename(file)} 格式有错，没有改动`);
+    throw new Error(`${path.basename(file)} 格式错误，未修改`);
   }
-  if (!isObject(parsed)) throw new Error(`${path.basename(file)} 最外层不是 { }，没有改动`);
+  if (!isObject(parsed)) throw new Error(`${path.basename(file)} 的最外层不是 { }，未修改`);
   return parsed;
 }
 
@@ -113,11 +113,11 @@ export function registerSessionToggle(pi: ExtensionAPI, spec: SessionToggleSpec,
     handler: async (args, ctx) => {
       const arg = (args ?? "").trim().toLowerCase();
       if (arg === "" || arg === "status") {
-        ctx.ui?.notify?.(`${stateText(isEnabled())}（${chosen === null ? "跟随新会话默认" : "本会话的选择"}）`, "info");
+        ctx.ui?.notify?.(`${stateText(isEnabled())}（${chosen === null ? "跟随新会话的默认值" : "本会话的设置"}）`, "info");
         return;
       }
       if (!ON.has(arg) && !OFF.has(arg)) {
-        ctx.ui?.notify?.(`不支持的参数「${arg}」，可选：/${spec.command} on | off | status`, "warning");
+        ctx.ui?.notify?.(`不支持的参数“${arg}”，可选：/${spec.command} on | off | status`, "warning");
         return;
       }
       const enabled = ON.has(arg);
@@ -127,7 +127,7 @@ export function registerSessionToggle(pi: ExtensionAPI, spec: SessionToggleSpec,
         writeDefault(file, enabled);
       } catch (err) {
         const reason = err instanceof Error ? err.message : String(err);
-        ctx.ui?.notify?.(`本会话已切换，但没能存为新会话的默认：${reason}`, "warning");
+        ctx.ui?.notify?.(`本会话已切换，但未能保存为新会话的默认值：${reason}`, "warning");
       }
     },
   });

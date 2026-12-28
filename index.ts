@@ -1,4 +1,4 @@
-// starter-slice1/extensions/cua-control/index.ts
+// extensions/cua-control/index.ts
 // Computer Use (dsh-cua) switch for Pi 1.10+ on Win11 x64: `/cua [on|off|status]`, no LLM token cost.
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
